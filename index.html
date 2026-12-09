@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Ancestry Lookup Card Preview</title>
+<meta name="claude:search" content="A review bench for a sponsored card on the My People account page. Phone and desktop frames show the card in place; picking a person or typing a name shows the Ancestry link it would open and the funnel counts it would log. It works like a GTM tag preview or ad creative proof.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap">
+<style>
+/* VOICE: plain review bench. IDEA: an ad proof sheet. PICTURE: the card in real device frames.
+   COLOUR and TYPE: Legacy navy, gold and warm neutrals; DM Serif Text + DM Sans. LAYOUT: frames on top, what gets sent below. */
+:root{color-scheme:light dark;--bg:light-dark(#ECE8E1,#17191D);--panel:light-dark(#F8F6F2,#202329);--ink:light-dark(#262116,#ECE8E1);--muted:light-dark(#5E5A52,#A9A397);--line:light-dark(#D6D0C4,#353942);--navy:light-dark(#293548,#C9D4E6);--gold:light-dark(#85713E,#DCB05E);--device:light-dark(#1E2430,#0B0D11);--chip:light-dark(#E4DED2,#2C3038)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wrap{max-width:1640px;margin:0 auto;padding:28px max(16px,3vw) 56px;display:flex;flex-direction:column;gap:24px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:18px}
+.kick{font:600 13px/1 "DM Sans",sans-serif;color:var(--gold)}
+h1{font:400 clamp(28px,4vw,40px)/1.08 "DM Serif Text",Georgia,serif;color:var(--navy);margin:8px 0 0;text-wrap:balance}
+.lede{margin:8px 0 0;color:var(--muted);max-width:68ch}
+.btn{appearance:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 14px/1 "DM Sans",sans-serif;padding:12px 16px;border-radius:8px;cursor:pointer;min-height:44px}
+.btn:hover{border-color:var(--muted)}.btn:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<div class="wrap">
+<header>
+  <div>
+    <div class="kick">My People page, GTM card, sponsored</div>
+    <h1>Ancestry lookup card</h1>
+    <p class="lede">The card sits at the bottom of My People. Tap one of your people or type a name, then tap Search Ancestry. Then use the button below the frames to open the real Ancestry results for that name. The other panel shows the counts the Google Sheet would get. It is built to match the live My People page. The people and portraits are made up.</p>
+  </div>
+  <button class="btn" id="reset" type="button">Start over</button>
+</header>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:28px;align-items:start}
+@media (max-width:1000px){.bench{grid-template-columns:minmax(0,1fr)}}
+.col{display:flex;flex-direction:column;gap:10px}
+.label{display:flex;justify-content:space-between;font:600 13px/1 "DM Sans",sans-serif;color:var(--muted)}
+.label span{font-weight:400;font-variant-numeric:tabular-nums}
+.stage{position:relative;width:100%;overflow:hidden}
+.device{position:absolute;top:0;left:0;transform-origin:0 0;background:var(--device);overflow:hidden}
+.device.phone{border-radius:44px;padding:14px}.device.phone iframe{border-radius:32px}
+.device.desk{border-radius:12px}
+.bar{height:34px;display:flex;align-items:center;gap:7px;padding:0 14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#3A4150}
+.bar b{margin-left:14px;flex:1;max-width:420px;height:20px;border-radius:6px;background:#2C3240;color:#9AA3B5;font:400 11px/20px "DM Sans",sans-serif;padding:0 10px;white-space:nowrap;overflow:hidden}
+iframe{display:block;border:0;background:#FBF7EF}
+</style>
+<div class="bench">
+  <div class="col"><div class="label">Phone <span>375 &times; 812</span></div><div class="stage" id="s-phone"></div></div>
+  <div class="col"><div class="label">Desktop <span>1280 wide</span></div><div class="stage" id="s-desk"></div></div>
+</div>
+
+<style>
+.out{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media (max-width:900px){.out{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.panel h2{font:400 22px/1.2 "DM Serif Text",Georgia,serif;color:var(--navy);margin:0 0 4px}
+.panel p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.empty{border:1px dashed var(--line);border-radius:8px;padding:14px;color:var(--muted);font-size:14px}
+.rows{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 18px;margin:0;font-size:14px}
+.rows dt{color:var(--muted);font:12.5px/1.5 ui-monospace,Menlo,monospace}
+.rows dd{margin:0;overflow-wrap:anywhere}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:28px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 10px;font:500 12.5px/1.3 ui-monospace,Menlo,monospace}
+.go{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 8px}
+.gobtn{display:inline-flex;align-items:center;min-height:44px;padding:12px 18px;border-radius:8px;background:#293548;color:#fff;font:600 15px/1.2 "DM Sans",sans-serif;text-decoration:none}
+.gobtn:hover{background:#212A3A}.gobtn:focus-visible{outline:2px solid #DCB05E;outline-offset:2px}
+.note{font-size:13px!important;margin:0 0 14px!important}
+.checks{margin:14px 0 0;padding:0 0 0 18px;font-size:14px}.checks li{margin:4px 0}
+</style>
+<div class="out">
+  <section class="panel" aria-live="polite">
+    <h2>What would open</h2>
+    <p>The click goes through Rakuten so Legacy gets credit, then lands on Ancestry partner records with first and last name filled in. Same format as our Ancestry ads.</p>
+    <div id="open"><div class="empty">Tap Search Ancestry in either frame. A button to open the real Ancestry results will show here.</div></div>
+  </section>
+  <section class="panel">
+    <h2>What the Funnel tab would count</h2>
+    <p>Counts only, once per browser per day. No names go to the sheet. Each search also sends one GA4 click event (ancestry_partner_records_cta), the same pattern as the Gift Guide.</p>
+    <div class="chips" id="events"></div>
+    <ul class="checks">
+      <li>Names come from the All My People list. Possible Matches is left out.</li>
+      <li>Nicknames in parentheses and suffixes like Jr. are dropped before searching.</li>
+      <li>Only first and last name are asked for. Last name is required.</li>
+      <li>After &times; the card comes back in 7 days. A search does not hide it, so people can look up someone else.</li>
+    </ul>
+  </section>
+</div>
+</div>
+
+<script>
+{
+const FRAMES=[{stage:"s-phone",kind:"phone",w:375,h:812,pad:14},{stage:"s-desk",kind:"desk",w:1280,h:960,pad:0}];
+const STEPS={view:"saw_card",pick_person:"picked_a_person",type_name:"typed_a_name",search_person:"searched_a_person",search_typed:"searched_typed_name",dismiss:"dismissed"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fit(){FRAMES.forEach(f=>{const st=document.getElementById(f.stage);if(!f.dev)return;const s=Math.min(1,st.clientWidth/f.ow);f.dev.style.transform="scale("+s+")";st.style.height=Math.ceil(f.oh*s)+"px";});}
+function build(){
+  FRAMES.forEach(f=>{
+    const st=document.getElementById(f.stage);st.innerHTML="";
+    const dev=document.createElement("div");dev.className="device "+f.kind;
+    const bar=f.kind==="desk"?34:0;f.ow=f.w+f.pad*2;f.oh=f.h+f.pad*2+bar;
+    dev.style.width=f.ow+"px";dev.style.height=f.oh+"px";
+    if(f.kind==="desk")dev.innerHTML='<div class="bar"><i></i><i></i><i></i><b>legacy.com/myaccount/my-people</b></div>';
+    const fr=document.createElement("iframe");fr.title=(f.kind==="phone"?"Phone":"Desktop")+" preview of the My People page";
+    fr.width=f.w;fr.height=f.h;fr.src="mock-page.html?"+f.kind+Date.now();
+    dev.appendChild(fr);st.appendChild(dev);f.dev=dev;
+  });
+  fit();
+}
+const ro=new ResizeObserver(fit);FRAMES.forEach(f=>ro.observe(document.getElementById(f.stage)));
+function showOpen(u){
+  const q={},m={};
+  try{new URL(u).searchParams.forEach((v,k)=>q[k]=v);}catch(e){}
+  try{new URL(q.murl).searchParams.forEach((v,k)=>m[k]=v);}catch(e){}
+  const rows=[["gsfn (first name)",m.gsfn||""],["gsln (last name)",m.gsln||""],["landing page",q.murl||""],["Rakuten publisher (id)",q.id||""],["Ancestry US (mid)",q.mid||""],["card sub-ID (u1)",q.u1||""],["full link",u]];
+  const who=((m.gsfn||"")+" "+(m.gsln||"")).trim();
+  const land=q.murl||"";
+  document.getElementById("open").innerHTML=
+    (land?'<div class="go"><a class="gobtn" href="'+esc(land)+'" target="_blank" rel="noopener">See Ancestry results for '+esc(who)+' &#8599;</a>'+
+      '<button class="btn copy" type="button" data-u="'+esc(u)+'">Copy tracked link</button></div>'+
+      '<p class="note">The button opens the Ancestry page directly, so preview clicks are not counted in Rakuten. The live card sends people through the tracked link below.</p>':"")+
+    '<dl class="rows">'+rows.map(r=>"<dt>"+r[0]+"</dt><dd>"+(r[1]?esc(r[1]):"blank")+"</dd>").join("")+"</dl>";
+  const cb=document.querySelector("#open .copy");
+  if(cb)cb.addEventListener("click",()=>{try{navigator.clipboard.writeText(cb.dataset.u).then(()=>{cb.textContent="Copied";},()=>{cb.textContent="Copy blocked";});}catch(e){cb.textContent="Copy blocked";}});
+  const go=document.querySelector("#open .gobtn");if(go)go.focus({preventScroll:true});
+}
+function addStep(step){
+  const box=document.getElementById("events"),n=STEPS[step]||step;
+  if(box.querySelector('[data-s="'+n+'"]'))return;
+  const c=document.createElement("span");c.className="chip";c.dataset.s=n;c.textContent=n+" +1";box.appendChild(c);
+}
+window.addEventListener("message",e=>{const d=e.data||{};if(d.lacOpen)showOpen(d.lacOpen);if(d.lacStep)addStep(d.lacStep);});
+document.getElementById("reset").addEventListener("click",()=>{
+  document.getElementById("open").innerHTML='<div class="empty">Tap Search Ancestry in either frame. A button to open the real Ancestry results will show here.</div>';
+  document.getElementById("events").innerHTML="";build();
+});
+build();
+}
+</script>
+</body></html>

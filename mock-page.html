@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>My People - Legacy.com (prototype)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Text&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=PT+Serif&display=swap">
+<style>
+/* Prototype of www.legacy.com/myaccount/my-people (Dec 2026), rebuilt from the live page's
+   Tailwind classes and the Legacy Design System tokens. People and portraits are made up. */
+:root{
+  --navy-500:#42608F;--navy-700:#293548;--navy-800:#212A3A;--navy-900:#151B24;
+  --gold-50:#FBF7EF;--gold-100:#F6E5B8;--gold-500:#DCB05E;--gold-700:#A48849;--gold-900:#655B34;
+  --wb-50:#FBFBFB;--wb-200:#EBE9E9;--wb-300:#DBDAD7;--wb-400:#AFADAA;--wb-600:#63605B;--wb-700:#514D45;--wb-900:#262116;
+  --sea-100:#EBF2F1;--sea-200:#CEE2DE;--sea-800:#165C58;
+  --serif:"DM Serif Text",Georgia,serif;--sans:"DM Sans",Verdana,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--gold-50);color:var(--wb-900);font:16px/24px var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+svg.ph{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* Header */
+.hd{background:#fff}
+.hd-top{height:72px;display:flex;align-items:center;justify-content:space-between;padding:12px 64px;gap:24px}
+.logo{display:flex;align-items:center;gap:8px;font:400 28px/1 var(--serif);color:var(--navy-700)}
+.logo svg{width:30px;height:30px}
+.search{flex:0 1 420px;display:flex;align-items:center;height:40px;border:1px solid var(--wb-400);border-radius:9999px;padding:0 14px;background:#fff;color:var(--wb-600);font-size:14px}
+.search span{flex:1}
+.acct{font-size:14px;font-weight:600;color:var(--navy-700);display:flex;align-items:center;gap:8px}
+.acct i{width:32px;height:32px;border-radius:50%;background:var(--navy-700);color:#fff;font:600 13px/32px var(--sans);text-align:center;font-style:normal}
+.hd-nav{height:52px;background:var(--wb-50);border-top:1px solid var(--wb-200);display:flex;align-items:center;justify-content:center;gap:40px;font-size:14px}
+.promo{height:40px;background:var(--navy-800);color:#fff;display:flex;align-items:center;justify-content:center;gap:12px;font-size:14px;font-weight:600;position:relative}
+.promo b{color:var(--gold-500)}
+.promo .ar{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 24px;color:#fff;opacity:.8}
+.promo .ar.l{left:0}.promo .ar.r{right:0}
+
+/* Account layout */
+.wrap{max-width:1328px;margin:0 auto;width:100%;padding:64px 64px 80px}
+.row{display:flex;gap:64px;align-items:flex-start}
+aside{width:300px;max-width:300px;flex:none;background:#fff;border-radius:16px;padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
+aside h2{font:400 24px/32px var(--serif);color:var(--wb-900);margin:0}
+.wb{padding:4px 0;color:var(--gold-700);font-weight:600;line-height:1.25;margin-top:4px}
+.sep{background:var(--wb-300);height:1px;margin:12px 0 16px}
+aside nav{display:flex;flex-direction:column;gap:12px}
+aside nav a{display:flex;align-items:center;gap:8px;color:var(--wb-700)}
+aside nav a.on{font-weight:700;color:var(--wb-900)}
+.new{display:inline-flex;align-items:center;color:var(--sea-800);background:var(--sea-100);font-size:12px;padding:2px 10px;line-height:1.5;border-radius:9999px;font-weight:600;letter-spacing:.025em}
+.signout{color:var(--navy-500);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.acc-mobile{display:none}
+
+main{flex:1;min-width:0;display:flex;flex-direction:column;gap:24px}
+h1{font:400 36px/44px var(--serif);color:var(--navy-700);margin:0}
+section{display:flex;flex-direction:column;gap:16px}
+section.col{max-width:832px;width:100%}
+.lbl{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;font-weight:600;letter-spacing:.025em;color:var(--gold-700);text-transform:uppercase;margin:0}
+.lbl .ic{display:flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%}
+.cnt{display:flex;height:20px;min-width:20px;align-items:center;justify-content:center;border-radius:9999px;background:var(--gold-100);padding:0 6px;font-size:12px;font-weight:600}
+.lead{margin:4px 0 0;line-height:28px;color:var(--wb-700)}
+
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.coll{display:flex;height:136px;flex-direction:column;justify-content:space-between;gap:16px;border:1px solid var(--wb-300);border-radius:8px;background:#fff;padding:12px}
+.coll .t{font:600 24px/28px var(--serif);color:var(--navy-900)}
+.coll .who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--wb-600)}
+.av{display:flex}.av img{width:36px;height:36px;border-radius:50%;border:1px solid #fff;object-fit:cover;display:block}.av img+img{margin-left:-8px}
+.dash{display:flex;width:100%;align-items:center;justify-content:center;gap:12px;border:2px dashed var(--gold-700);border-radius:8px;background:transparent;padding:16px;font:600 16px/24px var(--sans);color:var(--wb-900);cursor:pointer}
+.dash .ic{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--gold-100);color:var(--gold-700)}
+
+.people{display:flex;flex-direction:column;align-items:center;gap:24px}
+.pgrid{display:grid;width:100%;max-width:832px;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-self:flex-start}
+.card{position:relative;display:flex;flex-direction:column;gap:8px;width:100%;min-width:0;max-width:264px;overflow:hidden;border:1px solid var(--wb-300);border-radius:8px;background:#fff;transition:box-shadow .2s}
+.card:hover{box-shadow:0 25px 50px rgba(0,0,0,.25)}
+.card>a{position:absolute;inset:0;z-index:0;border-radius:8px}
+.menu{position:absolute;right:7px;top:7px;z-index:10;width:36px;height:36px;border-radius:50%;border:1px solid var(--wb-900);background:#fff;display:flex;align-items:center;justify-content:center;padding:0;color:var(--wb-900)}
+.menu svg{width:20px;height:20px;fill:currentColor}
+.ph-band{position:relative;height:172px;width:100%;overflow:hidden;pointer-events:none}
+.ph-band .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.25);filter:blur(24px)}
+.ph-band .sh{position:absolute;inset:0;background:rgba(0,0,0,.1)}
+.ph-band .fg{position:relative;width:100%;height:100%;object-fit:contain;padding:8px}
+.ct{pointer-events:none;position:relative;z-index:1;display:flex;min-height:100px;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:0 8px 12px;text-align:center}
+.ct .n{font-weight:600;line-height:1.25;color:var(--wb-900)}
+.ct .y{font-size:14px;line-height:20px;color:var(--wb-600)}
+.pill{display:inline-flex;color:var(--gold-900);background:var(--gold-100);font-size:14px;padding:2px 12px;line-height:1.5;border-radius:9999px;margin-top:4px}
+.more{width:100%;max-width:832px;align-self:flex-start;display:flex;flex-direction:column;gap:16px}
+.cant{text-align:center;color:var(--wb-700);margin:0}
+.cant a{color:var(--navy-500);font-weight:600;display:inline-flex;align-items:center;gap:4px}
+.cant svg{width:16px;height:16px;fill:currentColor}
+
+footer{background:var(--sea-200);padding:56px 64px 64px}
+footer .in{max-width:1200px;margin:0 auto}
+footer h2{font:400 30px/1.2 var(--serif);color:var(--navy-700);margin:0 0 12px}
+footer p{margin:0;color:var(--wb-700);font-size:14px}
+
+/* Tablet and phone (lg breakpoint is 1024px on the live site) */
+@media (max-width:1023px){
+  .hd-top{padding:12px 24px}
+  .wrap{padding:16px 24px 80px}
+  .row{flex-direction:column;gap:32px}
+  aside{width:100%;max-width:100%}
+  aside .desk{display:none}
+  .acc-mobile{display:flex;width:100%;align-items:center;justify-content:space-between;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+  .acc-mobile svg{width:20px;height:20px;fill:var(--wb-700)}
+}
+@media (max-width:767px){
+  .hd-top{padding:12px 16px}
+  .search{display:none}
+  .hd-nav{display:none}
+  .promo{font-size:12px;gap:6px;padding:0 36px;text-align:center}.promo b{white-space:nowrap}
+  .wrap{padding:16px 12px 80px}
+  .cgrid{grid-template-columns:1fr;gap:12px}
+  .pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:536px;align-self:center}
+  .more{max-width:536px;align-self:center}
+  footer{padding:40px 16px}
+}
+</style></head><body>
+
+<header class="hd">
+  <div class="hd-top">
+    <a class="logo" href="#" aria-label="Legacy home"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="#DCB05E" stroke-width="2"/><circle cx="16" cy="16" r="9" fill="none" stroke="#DCB05E" stroke-width="1.5"/><circle cx="16" cy="16" r="4" fill="#DCB05E"/></svg>Legacy</a>
+    <div class="search" role="search"><span>Find a loved one...</span><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></div>
+    <a class="acct" href="#"><i>JR</i></a>
+  </div>
+  <nav class="hd-nav" aria-label="Main"><a href="#">Create &amp; Publish</a><a href="#">Browse Obituaries</a><a href="#">Planning Ahead</a><a href="#">Get Support</a></nav>
+  <div class="promo"><span class="ar l">&lsaquo;</span>Gifts for the ones you love and miss <b>Shop the Gift Guide &rarr;</b><span class="ar r">&rsaquo;</span></div>
+</header>
+
+<div class="wrap"><div class="row">
+  <aside>
+    <button type="button" class="acc-mobile"><div><h2>My Account</h2><div class="wb">Welcome back, Jordan</div></div><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"/></svg></button>
+    <div class="desk"><h2>My Account</h2><div class="wb">Welcome back, Jordan</div></div>
+    <nav class="desk" aria-label="Account navigation">
+      <div class="sep" role="separator"></div>
+      <a href="#">About Me</a>
+      <a href="#" class="on">My People<span class="new" aria-hidden="true">NEW</span></a>
+      <a href="#">Notifications</a>
+      <a href="#">Account Settings</a>
+      <div class="sep" role="separator"></div>
+      <a href="#" class="signout">Sign out</a>
+    </nav>
+  </aside>
+
+  <main>
+    <h1>My People</h1>
+
+    <section class="col">
+      <div>
+        <h2 class="lbl"><span class="ic"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M216,74H130.49l-27.9-27.9a13.94,13.94,0,0,0-9.9-4.1H40A14,14,0,0,0,26,56V200.62A13.39,13.39,0,0,0,39.38,214H216.89A13.12,13.12,0,0,0,230,200.89V88A14,14,0,0,0,216,74ZM40,54H92.69a2,2,0,0,1,1.41.59L113.51,74H38V56A2,2,0,0,1,40,54ZM218,200.89a1.11,1.11,0,0,1-1.11,1.11H39.38A1.4,1.4,0,0,1,38,200.62V86H216a2,2,0,0,1,2,2Z"/></svg></span>My Collections<span class="cnt">1</span></h2>
+        <p class="lead">Organize the people you keep close into groups that matter to you.</p>
+      </div>
+      <div class="cgrid">
+        <a class="coll" href="#"><span class="t">Hayes Family</span><span class="who"><span class="av"><img data-portrait="0" alt=""><img data-portrait="1" alt=""><img data-portrait="2" alt=""></span>3 people</span></a>
+      </div>
+      <button type="button" class="dash"><span class="ic"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M222,128a6,6,0,0,1-6,6H134v82a6,6,0,0,1-12,0V134H40a6,6,0,0,1,0-12h82V40a6,6,0,0,1,12,0v82h82A6,6,0,0,1,222,128Z"/></svg></span>Create a Collection</button>
+    </section>
+
+    <section>
+      <div>
+        <h2 class="lbl"><span class="ic"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M243.6,148.8a6,6,0,0,1-8.4-1.2A53.58,53.58,0,0,0,192,126a6,6,0,0,1,0-12,26,26,0,1,0-25.18-32.5,6,6,0,0,1-11.62-3,38,38,0,1,1,59.91,39.63A65.69,65.69,0,0,1,244.8,140.4,6,6,0,0,1,243.6,148.8ZM189.19,213a6,6,0,0,1-2.19,8.2,5.9,5.9,0,0,1-3,.81,6,6,0,0,1-5.2-3,59,59,0,0,0-101.62,0,6,6,0,1,1-10.38-6A70.1,70.1,0,0,1,103,182.55a46,46,0,1,1,50.1,0A70.1,70.1,0,0,1,189.19,213ZM128,178a34,34,0,1,0-34-34A34,34,0,0,0,128,178ZM70,120a6,6,0,0,0-6-6A26,26,0,1,1,89.18,81.49a6,6,0,1,0,11.62-3,38,38,0,1,0-59.91,39.63A65.69,65.69,0,0,0,11.2,140.4a6,6,0,1,0,9.6,7.2A53.58,53.58,0,0,1,64,126,6,6,0,0,0,70,120Z"/></svg></span>All my people<span class="cnt">3</span></h2>
+        <p class="lead">Everyone you&rsquo;ve added. Use the menu on a card to manage updates or remove someone.</p>
+      </div>
+      <div class="people">
+        <div class="pgrid" id="pgrid"></div>
+        <div class="more">
+          <a class="dash" href="#"><span class="ic"><svg class="ph" viewBox="0 0 256 256" aria-hidden="true"><path d="M228.24,219.76l-51.38-51.38a86.15,86.15,0,1,0-8.48,8.48l51.38,51.38a6,6,0,0,0,8.48-8.48ZM38,112a74,74,0,1,1,74,74A74.09,74.09,0,0,1,38,112Z"/></svg></span>Find More People</a>
+          <p class="cant">Can&rsquo;t find who you&rsquo;re looking for? <a href="#">Submit an Obituary <svg viewBox="0 0 256 256" aria-hidden="true"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div></div>
+
+<footer><div class="in"><h2>Legacy Help Center</h2><p>Need additional help? The Legacy Support team is available Monday through Friday.</p></div></footer>
+
+<script>
+/* Made-up people with drawn portraits (no real photos). */
+(function () {
+  var PEOPLE = [
+    { name: "Eleanor Hayes", years: "1928 – 2019", rel: "My Grandmother", slug: "eleanor-hayes-1001", bg: "#3B4A5E", skin: "#E7C3A0", hair: "#D9D6D0", shirt: "#8E6F9E", long: true },
+    { name: "Walter Hayes", years: "1926 – 2015", rel: "My Grandfather", slug: "walter-hayes-1002", bg: "#2E3A2F", skin: "#D9AE8A", hair: "#A9A49A", shirt: "#2F4A73", long: false },
+    { name: "Ruth Hayes Collins", years: "1952 – 2023", rel: "My Aunt", slug: "ruth-hayes-collins-1003", bg: "#5A4636", skin: "#EBCBAE", hair: "#6B4A33", shirt: "#B3473F", long: true }
+  ];
+  function portrait(p) {
+    var hair = p.long
+      ? '<path d="M58 98c-4-38 16-58 42-58s46 20 42 58c-2 22-8 34-14 40H72c-6-6-12-18-14-40z" fill="' + p.hair + '"/>'
+      : '<path d="M66 82c0-24 14-40 34-40s34 16 34 40c-6-12-18-18-34-18s-28 6-34 18z" fill="' + p.hair + '"/>';
+    var s = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">' +
+      '<defs><radialGradient id="g" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></radialGradient></defs>' +
+      '<rect width="200" height="200" fill="' + p.bg + '"/>' + hair +
+      '<path d="M30 200c6-40 34-58 70-58s64 18 70 58z" fill="' + p.shirt + '"/>' +
+      '<path d="M88 124h24v22c-4 6-20 6-24 0z" fill="' + p.skin + '"/>' +
+      '<ellipse cx="100" cy="92" rx="30" ry="36" fill="' + p.skin + '"/>' +
+      (p.long ? "" : '<path d="M70 80c4-16 16-24 30-24s26 8 30 24c-8-8-18-12-30-12s-22 4-30 12z" fill="' + p.hair + '"/>') +
+      '<path d="M86 104c8 8 20 8 28 0" fill="none" stroke="#8A5A44" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="88" cy="88" r="3" fill="#3B2A20"/><circle cx="112" cy="88" r="3" fill="#3B2A20"/>' +
+      '<rect width="200" height="200" fill="url(#g)"/></svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(s);
+  }
+  var MENU = '<svg viewBox="0 0 256 256" aria-hidden="true"><path d="M228,128a12,12,0,0,1-12,12H40a12,12,0,0,1,0-24H216A12,12,0,0,1,228,128ZM40,76H216a12,12,0,0,0,0-24H40a12,12,0,0,0,0,24ZM216,180H40a12,12,0,0,0,0,24H216a12,12,0,0,0,0-24Z"/></svg>';
+  var h = "";
+  for (var i = 0; i < PEOPLE.length; i++) {
+    var p = PEOPLE[i], src = portrait(p);
+    h += '<div class="card"><a href="/person/' + p.slug + '" aria-label="' + p.name + '"></a>' +
+      '<button type="button" class="menu" aria-label="Manage ' + p.name + '">' + MENU + "</button>" +
+      '<div class="ph-band"><img class="bg" alt="" src="' + src + '"><div class="sh"></div><img class="fg" alt="" src="' + src + '"></div>' +
+      '<div class="ct"><span class="n">' + p.name + '</span><span class="y">' + p.years + '</span><span class="pill">' + p.rel + "</span></div></div>";
+  }
+  document.getElementById("pgrid").innerHTML = h;
+  var av = document.querySelectorAll("[data-portrait]");
+  for (var j = 0; j < av.length; j++) av[j].src = portrait(PEOPLE[+av[j].getAttribute("data-portrait")]);
+  document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href="#"], a[href^="/person/"]'); if (a) e.preventDefault(); });
+})();
+window.dataLayerLeg = [{ AnalyticPageCategory: "account_mypeople" }, { user_id: "prototype-user" }];
+</script>
+<script>window.open=function(u){parent.postMessage({lacOpen:u},"*");return null;};</script><script>(function () {
+  var CFG = {
+    id: "lgcy-ancestry-lookup-card",
+    pathMatch: /.*/,
+    // localStorage only, no cookies.
+    storeKey: "lgcy_anc_preview_" + Date.now(),
+    oldKeys: [],
+    dismissDays: 7,   // after the X, hide for 7 days
+    keepDays: 14,     // stored state removes itself after 14 days
+    version: "v1",
+    // Google Apps Script web app for funnel counts. Leave blank until the sheet is deployed.
+    sheetUrl: "",
+    sheetToken: "",
+    funnelSteps: { view: 1, pick_person: 1, type_name: 1, search_person: 1, search_typed: 1, dismiss: 1 },
+    funnelKey: "lgcy_anc_fp_preview_" + Date.now(),
+    maxPeople: 6,
+    // Ancestry partner records page, sent through the Rakuten deep link so the click is credited.
+    // Same format as the Ancestry ad creatives (see AO-6071): click.linksynergy.com/deeplink?id&mid&u1&murl.
+    // The card fills in gsfn (first name) and gsln (last name).
+    ancestryPage: "https://www.ancestry.com/c/partner-records/results/?flowId=partnersBirth",
+    rakutenId: "VfKQGvTIrXs",   // Legacy's Rakuten publisher id
+    rakutenMid: "50138",        // Ancestry US advertiser id (Canada is 50139)
+    subId: "mypeople"           // u1: shows this card's clicks on their own in Rakuten. Confirm with Connie.
+  };
+
+  if (!CFG.pathMatch.test(location.pathname)) return;
+  if (document.getElementById(CFG.id)) return;
+
+  var DAY = 864e5;
+  function readState() {
+    try {
+      var ls = window.localStorage;
+      for (var i = 0; i < CFG.oldKeys.length; i++) ls.removeItem(CFG.oldKeys[i]);
+      var v = JSON.parse(ls.getItem(CFG.storeKey) || "null");
+      if (!v || !v.x || Date.now() > v.x) { ls.removeItem(CFG.storeKey); return null; }
+      return v;
+    } catch (e) { return null; }
+  }
+  function writeState(status) {
+    var now = Date.now();
+    try { window.localStorage.setItem(CFG.storeKey, JSON.stringify({ s: status, t: now, x: now + CFG.keepDays * DAY })); } catch (e) {}
+  }
+  var st = readState();
+  if (st && st.s === "dismissed" && Date.now() - st.t < CFG.dismissDays * DAY) return;
+
+  function post(obj) {
+    try {
+      parent.postMessage({ lacStep: obj.step }, "*"); return;
+      var body = JSON.stringify(obj);
+      // text/plain keeps this a simple request (no preflight), which Apps Script needs.
+      if (navigator.sendBeacon && navigator.sendBeacon(CFG.sheetUrl, new Blob([body], { type: "text/plain" }))) return;
+      fetch(CFG.sheetUrl, { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain" }, body: body });
+    } catch (e) {}
+  }
+
+  // Count a funnel step once per browser per day. Counts only: no names are sent.
+  function track(step) {
+    if (!CFG.funnelSteps[step]) return;
+    var n = new Date(), day = n.getFullYear() + "-" + (n.getMonth() + 1) + "-" + n.getDate(), f = null;
+    try { f = JSON.parse(window.localStorage.getItem(CFG.funnelKey) || "null"); } catch (e) {}
+    if (!f || f.d !== day) f = { d: day, s: "" };
+    if (("," + f.s + ",").indexOf("," + step + ",") > -1) return;
+    f.s = f.s ? f.s + "," + step : step;
+    try { window.localStorage.setItem(CFG.funnelKey, JSON.stringify(f)); } catch (e) {}
+    post({ token: CFG.sheetToken, action: "funnel", step: step, ts: n.toISOString(), version: CFG.version });
+  }
+
+  // GA4 click event, same pattern as the Gift Guide partner clicks (BI-1118, LEGS-2099):
+  // GAEvent with a [partner]_[product]_[action] label, plus the parts as separate fields for reporting.
+  // No names are sent. GTM needs a trigger that forwards GAEvent on this page (see the CS ticket).
+  function gaClick(source) {
+    try {
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: "GAEvent",
+        eventCategory: "my_people",
+        eventAction: "click",
+        eventLabel: "ancestry_partner_records_cta",
+        partner: "ancestry",
+        product: "partner_records",
+        button: "cta",
+        search_source: source,
+        card_version: CFG.version
+      });
+    } catch (e) {}
+  }
+
+  // Legacy Design System values (hard-coded: the page does not expose them as CSS variables).
+  var HEAD = "#293548", NAVY = "#212A3A", GOLD = "#DCB05E", GOLD_TXT = "#85713E", MUTED = "#514D45",
+      RULE = "#DBDAD7", INK = "#262116", TINT = "#FBF7EF", PILL = "#F6E5B8", PILL_TXT = "#655B34", ERR = "#C24C62";
+  var DISPLAY = "'DM Serif Text',Georgia,serif", UI = "'DM Sans',Verdana,sans-serif";
+
+  var css = "" +
+    "#lgcy-ancestry-lookup-card{display:block;gap:0;box-sizing:border-box;position:relative;max-width:832px;width:100%;margin:32px 0 8px;border:1px solid " + RULE + ";border-radius:8px;background:#fff;font-family:" + UI + ";color:" + HEAD + ";padding:24px 56px 24px 28px}" +
+    "#lgcy-ancestry-lookup-card *{box-sizing:border-box}" +
+    ".lac-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}" +
+    ".lac-pill{display:inline-block;background:" + PILL + ";color:" + PILL_TXT + ";font:600 11px/1 " + UI + ";letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:9999px}" +
+    ".lac-by{font:500 13px/1 " + UI + ";color:" + MUTED + "}" +
+    ".lac-h{font:400 24px/1.2 " + DISPLAY + ";margin:12px 0 0;padding:0;color:" + HEAD + "}" +
+    ".lac-p{font:400 16px/28px " + UI + ";margin:6px 0 0;color:" + MUTED + ";max-width:62ch}" +
+    ".lac-recs{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0 4px;padding:0;max-width:560px}" +
+    ".lac-rec{display:flex;flex-direction:column;align-items:center;gap:6px;background:" + TINT + ";border:1px solid #EFE7D6;border-radius:10px;padding:10px 6px 9px}" +
+    ".lac-rec svg{width:64px;height:64px;display:block}" +
+    ".lac-rec span{font:600 13px/1.2 " + UI + ";color:" + HEAD + "}" +
+    ".lac-lab{font:600 14px/20px " + UI + ";letter-spacing:.025em;text-transform:uppercase;color:#A48849;margin:20px 0 10px}" +
+    ".lac-people{display:flex;flex-wrap:wrap;gap:8px}" +
+    ".lac-chip{appearance:none;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;border:1.5px solid " + RULE + ";border-radius:10px;background:#fff;padding:8px 14px;text-align:left;color:" + HEAD + ";-webkit-tap-highlight-color:transparent}" +
+    ".lac-chip b{font:600 14px/1.25 " + UI + "}" +
+    ".lac-chip small{font:400 13px/1.25 " + UI + ";color:" + MUTED + "}" +
+    ".lac-chip:hover{border-color:" + HEAD + "}" +
+    ".lac-chip.on{border-color:" + HEAD + ";background:#FBF7EF;box-shadow:inset 0 0 0 1px " + HEAD + "}" +
+    ".lac-chip:focus-visible{outline:2px solid " + GOLD + ";outline-offset:2px}" +
+    ".lac-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:4px}" +
+    ".lac-f{min-width:0}" +
+    ".lac-f label{display:block;font:600 14px/1.3 " + UI + ";color:" + HEAD + ";margin:0 0 6px}" +
+    ".lac-f label span{font-weight:400;color:" + MUTED + "}" +
+    ".lac-f input{display:block;width:100%;min-height:48px;border:1.5px solid " + RULE + ";border-radius:8px;background:#fff;color:" + INK + ";font:400 16px/1.4 " + UI + ";padding:11px 12px}" +
+    ".lac-f input:focus{outline:2px solid " + GOLD + ";outline-offset:1px;border-color:" + HEAD + "}" +
+    ".lac-f input[aria-invalid=true]{border-color:" + ERR + "}" +
+    ".lac-err{display:none;font:500 13px/1.3 " + UI + ";color:" + ERR + ";margin-top:6px}" +
+    ".lac-f.bad .lac-err{display:block}" +
+    ".lac-nav{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:18px}" +
+    ".lac-btn{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;background:" + HEAD + ";color:#fff;font:600 15px/1 " + UI + ";padding:13px 20px;border-radius:8px}" +
+    ".lac-btn:hover{background:" + NAVY + "}" +
+    ".lac-btn:focus-visible{outline:2px solid " + GOLD + ";outline-offset:2px}" +
+    ".lac-btn svg{width:16px;height:16px}" +
+    ".lac-sent{font:500 14px/1.4 " + UI + ";color:#216E6A}" +
+    ".lac-fine{font:400 13px/1.5 " + UI + ";color:" + MUTED + ";margin:16px 0 0;padding-top:14px;border-top:1px solid " + RULE + "}" +
+    ".lac-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border:0;background:none;cursor:pointer;color:" + MUTED + ";font-size:22px;line-height:36px;border-radius:50%}" +
+    ".lac-x:hover{background:" + TINT + "}" +
+    ".lac-x:focus-visible{outline:2px solid " + GOLD + "}" +
+    "@media (max-width:640px){" +
+      "#lgcy-ancestry-lookup-card{padding:20px 18px 22px}" +
+      ".lac-h{font-size:22px;padding-right:28px}" +
+      ".lac-people{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;margin:0 -18px;padding-left:18px;padding-right:18px;-webkit-overflow-scrolling:touch}" +
+      ".lac-chip{flex:0 0 auto}" +
+      ".lac-btn{width:100%}" +
+      ".lac-recs{gap:8px;margin-top:16px}.lac-rec{padding:8px 4px 7px}.lac-rec svg{width:48px;height:48px}.lac-rec span{font-size:12px}" +
+    "}";
+
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function trim(v) { return String(v || "").replace(/^\s+|\s+$/g, ""); }
+
+  // Split a display name into given and surname for Ancestry.
+  // Drops nicknames in parentheses or quotes and suffixes like Jr. or III.
+  var SUFFIX = /^(jr|sr|ii|iii|iv|v|md|phd|esq)\.?$/i;
+  function splitName(full) {
+    var s = String(full || "").replace(/\([^)]*\)/g, " ").replace(/["\u201c\u201d][^"\u201c\u201d]*["\u201c\u201d]/g, " ").replace(/,/g, " ");
+    var parts = trim(s).split(/\s+/), keep = [];
+    for (var i = 0; i < parts.length; i++) if (parts[i] && !SUFFIX.test(parts[i])) keep.push(parts[i]);
+    if (!keep.length) return { first: "", last: "" };
+    if (keep.length === 1) return { first: "", last: keep[0] };
+    return { first: keep.slice(0, -1).join(" "), last: keep[keep.length - 1] };
+  }
+
+  // People come from the "All My People" section on the page. Possible Matches is ignored.
+  function myPeople() {
+    var out = [], seen = {};
+    try {
+      var hs = document.querySelectorAll("h2"), sec = null;
+      for (var i = 0; i < hs.length; i++) if (/all my people/i.test(hs[i].textContent || "")) { sec = hs[i]; break; }
+      for (var u = 0; u < 6 && sec; u++) { if (sec.querySelector && sec.querySelector('a[href^="/person/"]')) break; sec = sec.parentElement; }
+      if (!sec) return out;
+      var links = sec.querySelectorAll('a[href^="/person/"]');
+      for (var j = 0; j < links.length && out.length < CFG.maxPeople; j++) {
+        var a = links[j], name = trim(a.getAttribute("aria-label") || a.textContent);
+        if (!name || seen[name]) continue;
+        seen[name] = 1;
+        var card = a.parentNode, txt = card ? (card.textContent || "") : "";
+        var m = txt.match(/(1[6-9]\d\d|20\d\d)\s*[\u2013\u2014-]\s*(1[6-9]\d\d|20\d\d)/);
+        out.push({ name: name, birth: m ? m[1] : "", death: m ? m[2] : "" });
+      }
+    } catch (e) {}
+    return out;
+  }
+
+  function ancestryUrl(first, last) {
+    var target = CFG.ancestryPage +
+      "&gsfn=" + encodeURIComponent(trim(first).replace(/\s+/g, " ")) +
+      "&gsln=" + encodeURIComponent(trim(last).replace(/\s+/g, " "));
+    return "https://click.linksynergy.com/deeplink?id=" + CFG.rakutenId + "&mid=" + CFG.rakutenMid +
+      "&u1=" + encodeURIComponent(CFG.subId) + "&murl=" + encodeURIComponent(target);
+  }
+
+
+  // Small original drawings of record types (not real documents). Design system colors.
+  function svg(body) { return '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' + body + "</svg>"; }
+  var P = "#FFFDF8", L = "#CFCBC3";
+  var ART = {
+    census: svg(
+      '<rect x="12" y="8" width="40" height="50" rx="2" fill="#EDE6D6" transform="rotate(-6 32 33)"/>' +
+      '<rect x="12" y="7" width="40" height="50" rx="2" fill="' + P + '" stroke="' + L + '"/>' +
+      '<rect x="12" y="7" width="40" height="8" rx="2" fill="' + HEAD + '"/>' +
+      '<rect x="16" y="10" width="18" height="2" rx="1" fill="' + GOLD + '"/>' +
+      '<path d="M12 21h40M12 27h40M12 33h40M12 39h40M12 45h40M12 51h40" stroke="' + L + '" stroke-width="1"/>' +
+      '<path d="M23 15v42M35 15v42M44 15v42" stroke="' + L + '" stroke-width="1"/>' +
+      '<path d="M15 18.5h6M26 18.5h7M37 18.5h5M15 24.5h5M26 24.5h6M37 24.5h4M46 24.5h4M15 30.5h6M26 30.5h5M46 30.5h3M15 36.5h4M26 36.5h7M37 36.5h5M15 42.5h6M26 42.5h4M46 42.5h4" stroke="#7E7A72" stroke-width="1.3" stroke-linecap="round"/>'),
+    photos: svg(
+      '<rect x="14" y="12" width="38" height="44" rx="2" fill="#F1EADB" stroke="' + L + '" transform="rotate(8 33 34)"/>' +
+      '<g transform="rotate(-6 30 32)">' +
+        '<rect x="10" y="9" width="40" height="46" rx="2" fill="' + P + '" stroke="' + L + '"/>' +
+        '<rect x="14" y="13" width="32" height="32" fill="#B79D73"/>' +
+        '<rect x="14" y="13" width="32" height="32" fill="url(#lacSepia)"/>' +
+        '<circle cx="30" cy="25" r="6" fill="#6E5A3E"/>' +
+        '<path d="M19 45c1.5-8 6-11 11-11s9.5 3 11 11z" fill="#6E5A3E"/>' +
+        '<path d="M17 50h16" stroke="#9A958B" stroke-width="1.3" stroke-linecap="round"/>' +
+      "</g>" +
+      '<defs><linearGradient id="lacSepia" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E3D2B2" stop-opacity=".9"/><stop offset="1" stop-color="#A88B5E" stop-opacity=".4"/></linearGradient></defs>'),
+    marriage: svg(
+      '<rect x="9" y="10" width="46" height="44" rx="2" fill="' + P + '" stroke="' + L + '"/>' +
+      '<rect x="12.5" y="13.5" width="39" height="37" rx="1" fill="none" stroke="' + GOLD + '" stroke-width="1"/>' +
+      '<path d="M22 19h20" stroke="' + HEAD + '" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="28.5" cy="31" r="5.5" fill="none" stroke="' + GOLD + '" stroke-width="2.2"/>' +
+      '<circle cx="35.5" cy="31" r="5.5" fill="none" stroke="' + GOLD_TXT + '" stroke-width="2.2"/>' +
+      '<path d="M19 42h26M22 46h20" stroke="#9A958B" stroke-width="1.3" stroke-linecap="round"/>' +
+      '<path d="M44 46l-2 10 4-3 4 3-2-10z" fill="#C24C62"/>' +
+      '<circle cx="46" cy="46" r="5" fill="#C24C62"/><circle cx="46" cy="46" r="3" fill="none" stroke="#F7D4DA" stroke-width=".8"/>'),
+    military: svg(
+      '<rect x="10" y="8" width="38" height="48" rx="2" fill="' + P + '" stroke="' + L + '" transform="rotate(-4 29 32)"/>' +
+      '<path d="M15 16h20M15 21h26M15 26h22M15 31h24M15 36h14" stroke="#9A958B" stroke-width="1.3" stroke-linecap="round" transform="rotate(-4 29 32)"/>' +
+      '<path d="M38 30h10l-2 10h-6z" fill="' + HEAD + '"/>' +
+      '<path d="M41 30h4v10h-4z" fill="#C24C62"/>' +
+      '<circle cx="43" cy="48" r="8" fill="' + GOLD + '"/>' +
+      '<path d="M43 42.5l1.6 3.4 3.7.4-2.8 2.5.8 3.6-3.3-1.9-3.3 1.9.8-3.6-2.8-2.5 3.7-.4z" fill="#FFF6DC"/>')
+  };
+  var RECORDS = [["census", "Census"], ["photos", "Photos"], ["marriage", "Marriage"], ["military", "Military"]];
+  function recordTiles() {
+    var h = '<ul class="lac-recs" aria-label="Kinds of records Ancestry may have">';
+    for (var i = 0; i < RECORDS.length; i++) h += '<li class="lac-rec">' + ART[RECORDS[i][0]] + "<span>" + RECORDS[i][1] + "</span></li>";
+    return h + "</ul>";
+  }
+
+  var EXT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 2h5v5M14 2L7.5 8.5M12 9.5V13a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function buildHtml(people) {
+    var chips = "";
+    for (var i = 0; i < people.length; i++) {
+      var p = people[i], yrs = p.birth ? p.birth + " \u2013 " + p.death : "";
+      chips += '<button type="button" class="lac-chip" data-i="' + i + '" aria-pressed="false"><b>' + esc(p.name) + "</b>" +
+        (yrs ? "<small>" + yrs + "</small>" : "") + "</button>";
+    }
+    return "" +
+      '<button type="button" class="lac-x" aria-label="Dismiss">\u00d7</button>' +
+      '<div class="lac-top"><span class="lac-pill">Sponsored</span><span class="lac-by">Ancestry\u00ae</span></div>' +
+      '<h2 class="lac-h">There could be more behind your loved ones\u2019 stories</h2>' +
+      '<p class="lac-p">See more of their stories on Ancestry. ' +
+        (people.length ? "Choose their name or type in someone you want to learn more about." : "Type in someone you want to learn more about.") + "</p>" +
+      recordTiles() +
+      (people.length ? '<div class="lac-lab" id="lac-pl">Your People</div><div class="lac-people" role="group" aria-labelledby="lac-pl">' + chips + "</div>" : "") +
+      '<form class="lac-form" novalidate>' +
+        '<div class="lac-lab">' + (people.length ? "Or Search Any Name" : "Search A Name") + "</div>" +
+        '<div class="lac-fields">' +
+          '<div class="lac-f"><label for="lac-first">First Name</label><input id="lac-first" name="first" type="text" autocomplete="off" maxlength="80"></div>' +
+          '<div class="lac-f"><label for="lac-last">Last Name</label><input id="lac-last" name="last" type="text" autocomplete="off" maxlength="80" required aria-describedby="lac-last-err"><div class="lac-err" id="lac-last-err">Please enter a last name.</div></div>' +
+        "</div>" +
+        '<div class="lac-nav"><button type="submit" class="lac-btn">Search Ancestry ' + EXT + '</button><span class="lac-sent" aria-live="polite"></span></div>' +
+      "</form>" +
+      '<p class="lac-fine">Sponsored by Ancestry. Opens Ancestry.com in a new tab. Only the name you search is sent to Ancestry. Legacy may earn a commission if you sign up.</p>';
+  }
+
+  var T0 = Date.now();
+  function findAnchor() {
+    var hs = document.querySelectorAll("main h1, h1");
+    for (var i = 0; i < hs.length; i++) if (/my people/i.test(hs[i].textContent || "")) return hs[i];
+    return null;
+  }
+  function peopleReady() {
+    var hs = document.querySelectorAll("h2");
+    for (var i = 0; i < hs.length; i++) if (/all my people/i.test(hs[i].textContent || "")) return true;
+    return false;
+  }
+
+  function mount(force) {
+    if (document.getElementById(CFG.id)) return true;
+    var h1 = findAnchor();
+    if (!h1 || !h1.parentNode) return false;
+    if (!force && !peopleReady() && Date.now() - T0 < 5000) return false;
+
+    var people = myPeople();
+    if (!document.getElementById(CFG.id + "-css")) {
+      var style = document.createElement("style");
+      style.id = CFG.id + "-css";
+      style.appendChild(document.createTextNode(css));
+      document.head.appendChild(style);
+    }
+    var card = document.createElement("section");
+    card.id = CFG.id;
+    card.setAttribute("aria-label", "Sponsored: search Ancestry records");
+    card.innerHTML = buildHtml(people);
+    // Last item in the main column, same placement as the Memorial Book card.
+    h1.parentNode.appendChild(card);
+    track("view");
+
+    var firstIn = card.querySelector("#lac-first"), lastIn = card.querySelector("#lac-last"),
+        sentEl = card.querySelector(".lac-sent"), chips = card.querySelectorAll(".lac-chip");
+    var picked = null; // { first, last } as filled from a person button
+
+    function paintChips(idx) {
+      for (var i = 0; i < chips.length; i++) {
+        var on = String(i) === String(idx);
+        chips[i].className = on ? "lac-chip on" : "lac-chip";
+        chips[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+    }
+    for (var c = 0; c < chips.length; c++) {
+      chips[c].addEventListener("click", function () {
+        var p = people[+this.getAttribute("data-i")], nm = splitName(p.name);
+        firstIn.value = nm.first; lastIn.value = nm.last;
+        picked = { first: nm.first, last: nm.last };
+        paintChips(this.getAttribute("data-i"));
+        clearErr(); sentEl.textContent = "";
+        track("pick_person");
+      });
+    }
+
+    // Typing changes the search away from the chip that filled it.
+    var typedOnce = false;
+    function onType() {
+      sentEl.textContent = "";
+      if (picked && (firstIn.value !== picked.first || lastIn.value !== picked.last)) { picked = null; paintChips(-1); }
+      if (!typedOnce && !picked && trim(lastIn.value + firstIn.value)) { typedOnce = true; track("type_name"); }
+      if (lastIn.getAttribute("aria-invalid") === "true" && trim(lastIn.value)) mark(lastIn, true);
+    }
+    firstIn.addEventListener("input", onType);
+    lastIn.addEventListener("input", onType);
+
+    function mark(input, ok) {
+      input.setAttribute("aria-invalid", ok ? "false" : "true");
+      var box = input.parentNode;
+      box.className = ok ? box.className.replace(/\s*bad/, "") : (box.className.replace(/\s*bad/, "") + " bad");
+      return ok;
+    }
+    function clearErr() { mark(lastIn, true); }
+
+    card.querySelector(".lac-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var okLast = mark(lastIn, trim(lastIn.value).length >= 2);
+      if (!okLast) { try { lastIn.focus(); } catch (e) {} return; }
+      var url = ancestryUrl(firstIn.value, lastIn.value);
+      track(picked ? "search_person" : "search_typed");
+      gaClick(picked ? "my_people" : "typed");
+      var w = null;
+      try { w = window.open(url, "_blank", "noopener"); } catch (e) {}
+      if (w === undefined) location.href = url;
+      var nm = trim(trim(firstIn.value) + " " + trim(lastIn.value));
+      sentEl.textContent = "Ancestry opened in a new tab for " + nm + ".";
+    });
+
+    card.querySelector(".lac-x").addEventListener("click", function () {
+      writeState("dismissed");
+      track("dismiss");
+      if (card.parentNode) card.parentNode.removeChild(card);
+    });
+    return true;
+  }
+
+  function start() {
+    if (mount()) return;
+    // The account page renders client-side, so wait for the heading and the people list.
+    var obs = new MutationObserver(function () { if (mount()) obs.disconnect(); });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { if (mount(true)) obs.disconnect(); }, 5200);
+    setTimeout(function () { obs.disconnect(); }, 10000);
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
+</script></body></html>
